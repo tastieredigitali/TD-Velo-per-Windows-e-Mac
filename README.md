@@ -90,6 +90,34 @@ Il file del modello resta quello, ma il programma intorno impara da quello che d
 
 L'elenco di ciò che ha imparato è in **Impostazioni → Imparato dalle revisioni**, con il comando per fargli dimenticare una parola.
 
+## Uscita verso l'IA e ritorno
+
+Per chi vuole automatizzare il giro dei file, senza che il programma trasmetta mai niente: TD Velo scrive e legge due cartelle, e basta.
+
+- **Frasi sensibili: scelta obbligatoria.** Per ogni frase segnalata (dati sanitari, giudiziari e simili) in revisione scegli se oscurarla o lasciarla. Senza una scelta per tutte, il documento non si conferma.
+- **Uscita.** Quando applichi la lavorazione diventa «pronta per l'invio»: i documenti pseudonimizzati vanno nella cartella di scambio, in `uscita/cliente/ambito/lavorazione`, ognuno con un manifest (identificativo, impronta SHA-256, data, stato). Prima della conferma non esce niente.
+- **Ritorno.** L'elaborato dell'IA va depositato in `ritorno/cliente/ambito` insieme alla copia del manifest. TD Velo, quando è aperto, lo trova, lo riconosce dal manifest e lo ripristina con i dati reali nella cartella dei ripristinati, dentro la lavorazione giusta.
+- **Niente associazioni dubbie.** Se il manifest manca o è stato modificato il file resta in attesa: scegli tu la lavorazione.
+- **Etichette alterate.** Se l'IA ha cambiato o inventato un'etichetta, il programma lo segnala e la lavorazione non si può segnare come consegnata finché non è sistemata.
+- **Stati.** Da rivedere, pronta per l'invio, inviata, ritorno ricevuto, ripristinata, consegnata. Ogni uscita e ogni ritorno finisce nel registro delle operazioni, senza dati personali.
+
+La cartella di scambio contiene solo file pseudonimizzati e può stare su un disco di rete; quella dei ripristinati contiene dati reali e resta separata. Tutte e due si scelgono in **Impostazioni**.
+
+## Collegamento con Claude Desktop
+
+Se usi l'app desktop di Claude sullo stesso computer di TD Velo, puoi smettere di caricare e scaricare file a mano.
+
+1. Scarica dal rilascio l'estensione **TD Velo per Claude** (file `.mcpb`): doppio clic, poi «Installa» in Claude Desktop. Alla richiesta indica la cartella di scambio, quella che TD Velo mostra nella pagina Lavorazioni.
+2. In TD Velo applica la lavorazione, come sempre.
+3. In Claude scrivi, per esempio: «Leggi l'ultima lavorazione di CLI-0001 in TD Velo e preparami la sintesi». Claude legge i documenti pseudonimizzati e, quando glielo chiedi, salva la risposta in TD Velo.
+4. TD Velo trova la risposta entro un minuto e la ripristina con i dati reali nella cartella dei ripristinati.
+
+L'estensione gira in locale, non apre porte e non fa chiamate di rete. Vede solo la cartella di scambio, cioè documenti già pseudonimizzati: mai l'archivio cifrato, le chiavi o i documenti ripristinati. A Claude arrivano gli stessi documenti che prima caricavi a mano.
+
+## Collegamento con ChatGPT
+
+Nel rilascio c'è anche **TD Velo per ChatGPT** (file `.zip`): è lo stesso collegamento, con gli stessi tre comandi. ChatGPT però non avvia programmi sul tuo computer, quindi l'installazione non è un doppio clic: serve Node.js, un account OpenAI Platform e il programma `tunnel-client` di OpenAI (Secure MCP Tunnel), che fa solo connessioni in uscita e non apre porte. I passi sono nel file `ISTRUZIONI-ChatGPT.txt` dentro lo zip. Con Claude Desktop è più semplice.
+
 ## Dove stanno i dati
 
 - **Sul computer, e basta.** Documenti, anagrafiche e chiavi non escono. Non c'è telemetria.
